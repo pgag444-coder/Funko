@@ -429,6 +429,175 @@
   @media (max-width:700px){.delivery-grid{grid-template-columns:1fr}.store-mini{overflow:auto;flex-wrap:nowrap}.store-mini>*{flex:none}}
   @media (max-width:900px){}
   @media (max-width:560px){}
+
+/* ===== ARMPOP AUTO SHOW — ADDED, ORIGINAL STORE PRESERVED ===== */
+html{scroll-behavior:smooth}
+body.store-ready .hero-main,
+body.store-ready .hero-side,
+body.store-ready .ticker,
+body.store-ready .shop,
+body.store-ready .collector-panel,
+body.store-ready .feature{
+  animation:armIntro .65s cubic-bezier(.22,1,.36,1) both;
+}
+.grid{perspective:1200px}
+.grid .card{
+  opacity:0;
+  transform:translateY(28px) scale(.94);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),
+             opacity .35s ease,
+             box-shadow .35s ease,
+             border-color .35s ease;
+}
+.grid .card.arm-visible{
+  opacity:1;
+  transform:none;
+}
+.grid .card.arm-visible:hover{
+  transform:translateY(-11px) scale(1.025) rotateX(.5deg);
+  box-shadow:0 28px 65px rgba(0,0,0,.4);
+}
+.grid .card.arm-featured{
+  border-color:rgba(255,216,77,.75);
+  box-shadow:0 0 0 2px rgba(255,216,77,.12),0 25px 75px rgba(255,63,159,.22);
+}
+.grid .card.arm-featured .card-media img{
+  animation:armFeatured .8s cubic-bezier(.22,1,.36,1);
+}
+@keyframes armIntro{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+@keyframes armFeatured{
+  0%{transform:scale(.86) rotate(-5deg)}
+  55%{transform:scale(1.08) rotate(2deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+
+
+/* ===== ARMPOP 7 NEW SYSTEMS ===== */
+.action-hub{
+  max-width:1240px;margin:0 auto 28px;padding:0 20px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px
+}
+.hub-btn{
+  min-height:78px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(139,92,246,.08));
+  color:#fff;text-align:left;padding:14px 15px;font-weight:900;
+  transition:.25s;position:relative;overflow:hidden
+}
+.hub-btn:hover{transform:translateY(-5px);border-color:rgba(41,217,255,.45);box-shadow:0 18px 45px rgba(0,0,0,.25)}
+.hub-btn b{display:block;font-size:14px}.hub-btn span{display:block;margin-top:5px;font-size:11px;color:var(--muted);font-weight:700}
+.hub-icon{font-size:22px;margin-bottom:5px}
+.pop-day{
+  max-width:1240px;margin:0 auto 28px;padding:0 20px
+}
+.pop-day-card{
+  position:relative;overflow:hidden;border:1px solid rgba(255,216,77,.24);
+  border-radius:28px;padding:22px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(255,216,77,.16),transparent 28%),
+    linear-gradient(120deg,rgba(255,63,159,.10),rgba(139,92,246,.10),rgba(41,217,255,.07));
+  display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:18px
+}
+.pop-day-card img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));animation:float 4.2s ease-in-out infinite}
+.pop-day-card h3{margin:4px 0;font-size:25px}
+.pop-day-card p{margin:5px 0;color:var(--muted)}
+.pop-day-tag{display:inline-flex;padding:7px 10px;border-radius:99px;border:1px solid rgba(255,216,77,.3);background:rgba(255,216,77,.08);color:var(--yellow);font-size:11px;font-weight:1000;text-transform:uppercase}
+.hub-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(9px);
+  opacity:0;pointer-events:none;transition:.25s;z-index:150
+}
+.hub-backdrop.show{opacity:1;pointer-events:auto}
+.hub-modal{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);
+  width:min(620px,94vw);max-height:88dvh;overflow:auto;z-index:160;
+  background:#0f0a1b;border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 35px 110px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s
+}
+.hub-modal.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.hub-modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.hub-modal-head h3{margin:0;font-size:20px}
+.hub-modal-body{padding:18px}
+.hub-form{display:grid;gap:10px}
+.hub-form input,.hub-form select,.hub-form textarea{
+  width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:#fff;outline:none
+}
+.hub-form textarea{min-height:110px;resize:vertical}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.track-result,.gift-preview,.alert-result,.mystery-result{
+  margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)
+}
+.track-line{display:flex;align-items:center;gap:9px;margin:10px 0}
+.track-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid var(--line)}
+.track-dot.done{background:var(--green);box-shadow:0 0 14px rgba(74,222,128,.35)}
+.track-dot.current{background:var(--cyan);box-shadow:0 0 14px rgba(41,217,255,.35)}
+.track-bar{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.track-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan),var(--yellow));border-radius:99px}
+.mystery-box{
+  margin:8px auto 16px;width:190px;height:190px;display:grid;place-items:center;
+  font-size:88px;border-radius:30px;
+  background:linear-gradient(145deg,#2b175d,#a01d69);
+  box-shadow:0 25px 65px rgba(139,92,246,.3);
+  transform-style:preserve-3d
+}
+.mystery-box.opening{animation:mysteryOpen 1.2s cubic-bezier(.22,1,.36,1)}
+.mystery-result img{width:120px;height:120px;object-fit:contain;display:block;margin:auto}
+.alert-list{display:grid;gap:8px;max-height:290px;overflow:auto}
+.alert-item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:13px}
+.alert-item img{width:56px;height:56px;object-fit:contain}
+.alert-item small{display:block;color:var(--muted);margin-top:3px}
+.price-now{color:var(--yellow);font-weight:1000}
+.smart-hint{font-size:11px;color:var(--muted);margin-top:6px}
+.mobile-bar{
+  display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:120;
+  grid-template-columns:repeat(4,1fr);gap:6px;padding:7px;
+  border:1px solid var(--line);border-radius:18px;background:rgba(13,9,24,.88);backdrop-filter:blur(18px);
+  box-shadow:0 15px 45px rgba(0,0,0,.45)
+}
+.mobile-bar button{border:0;background:transparent;color:#fff;border-radius:12px;padding:8px 4px;font-size:11px;font-weight:900}
+.mobile-bar button span{display:block;font-size:18px;margin-bottom:2px}
+.mobile-search{
+  display:none;max-width:1240px;margin:8px auto 0;padding:0 20px
+}
+.mobile-search input{
+  width:100%;padding:13px 15px;border-radius:15px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#fff;outline:none
+}
+@keyframes mysteryOpen{
+  0%{transform:scale(1) rotate(0)}
+  35%{transform:scale(1.08) rotate(-8deg)}
+  55%{transform:scale(.95) rotate(8deg)}
+  75%{transform:scale(1.15) rotate(-3deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@media (max-width:900px){
+  .action-hub{grid-template-columns:1fr 1fr}
+  .pop-day-card{grid-template-columns:90px 1fr}
+  .pop-day-card .btn{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .mobile-search{display:block}
+  .search{display:none}
+  .action-hub{grid-template-columns:1fr 1fr;padding-bottom:76px}
+  .pop-day{padding-bottom:76px}
+  .pop-day-card{grid-template-columns:1fr;text-align:center}
+  .pop-day-card img{margin:auto}
+  .hub-grid{grid-template-columns:1fr}
+  .mobile-bar{display:grid}
+  .shop{padding-top:18px}
+  .hero{padding-top:25px}
+  .collector-panel{margin-bottom:18px}
+}
+@media (max-width:480px){
+  .action-hub{gap:8px}
+  .hub-btn{min-height:72px;padding:11px}
+  .hub-btn span{font-size:10px}
+  .hub-icon{font-size:19px}
+  .hero h1{letter-spacing:-2px}
+}
+
 </style>
 </head>
 <body>
@@ -487,6 +656,90 @@
     </div>
   </div>
 
+
+<section class="pop-day">
+  <div class="pop-day-card">
+    <img id="popDayImg" alt="POP дня">
+    <div>
+      <span class="pop-day-tag">🔥 POP ДНЯ</span>
+      <h3 id="popDayTitle">Загрузка...</h3>
+      <p id="popDayDesc">Сегодняшняя специальная фигурка ARMPOP.</p>
+      <div class="price-pill" id="popDayPrice">֏0</div>
+    </div>
+    <button class="btn" id="popDayOpen">Открыть POP дня ✨</button>
+  </div>
+</section>
+
+<section class="action-hub" aria-label="Дополнительные функции ARMPOP">
+  <button class="hub-btn" id="giftModeBtn"><div class="hub-icon">🎁</div><b>Подарочный режим</b><span>Упаковка + сообщение + получатель</span></button>
+  <button class="hub-btn" id="trackOrderBtn"><div class="hub-icon">📦</div><b>Отслеживание заказа</b><span>Статус по номеру заказа</span></button>
+  <button class="hub-btn" id="priceAlertsBtn"><div class="hub-icon">🔔</div><b>Снижение цены</b><span>Следи за любимыми POP</span></button>
+  <button class="hub-btn" id="mysteryBoxBtn"><div class="hub-icon">🎲</div><b>Virtual Mystery Box</b><span>Открой случайный POP</span></button>
+</section>
+
+<div class="mobile-search">
+  <input id="mobileSearch" type="search" placeholder="🔎 Умный поиск по имени, серии, жанру, цене..." autocomplete="off">
+  <div class="smart-hint">Например: «Mortal Kombat до 15000֏» или «редкие Marvel»</div>
+</div>
+
+<div class="hub-backdrop" id="hubBackdrop"></div>
+
+<div class="hub-modal" id="giftPanel">
+  <div class="hub-modal-head"><h3>🎁 Подарочный режим</h3><button class="close-mini" data-hub-close>✕</button></div>
+  <div class="hub-modal-body">
+    <div class="hub-form">
+      <select id="giftProduct"></select>
+      <div class="hub-grid">
+        <input id="giftName" placeholder="Имя получателя">
+        <select id="giftWrap"><option>✨ Премиум упаковка</option><option>🎀 Классическая упаковка</option><option>💜 ARMPOP Gift Box</option></select>
+      </div>
+      <textarea id="giftMessage" placeholder="Напиши поздравление или сообщение..."></textarea>
+      <button class="btn" id="giftApplyBtn">Добавить подарок в заказ 🎁</button>
+      <div class="gift-preview" id="giftPreview">Выбери POP и параметры подарка.</div>
+    </div>
+  </div>
+</div>
+
+<div class="hub-modal" id="trackPanel">
+  <div class="hub-modal-head"><h3>📦 Отслеживание заказа</h3><button class="close-mini" data-hub-close>✕</button></div>
+  <div class="hub-modal-body">
+    <div class="hub-form">
+      <input id="trackInput" placeholder="Например: PV-123456">
+      <button class="btn" id="trackFindBtn">Найти заказ</button>
+      <div class="track-result" id="trackResult">Введи номер заказа, чтобы увидеть статус.</div>
+    </div>
+  </div>
+</div>
+
+<div class="hub-modal" id="alertsPanel">
+  <div class="hub-modal-head"><h3>🔔 Уведомления о снижении цены</h3><button class="close-mini" data-hub-close>✕</button></div>
+  <div class="hub-modal-body">
+    <div class="hub-form">
+      <select id="alertProduct"></select>
+      <button class="btn" id="addAlertBtn">Следить за ценой 🔔</button>
+      <div class="alert-result" id="alertMessage">Добавь POP в список наблюдения.</div>
+      <div class="alert-list" id="alertList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="hub-modal" id="mysteryPanel">
+  <div class="hub-modal-head"><h3>🎲 Virtual Mystery Box</h3><button class="close-mini" data-hub-close>✕</button></div>
+  <div class="hub-modal-body" style="text-align:center">
+    <div class="mystery-box" id="mysteryBox">🎁</div>
+    <p style="color:var(--muted)">Открой коробку и получи случайный POP из твоего каталога.</p>
+    <button class="btn" id="openMysteryBtn">ОТКРЫТЬ КОРОБКУ ✨</button>
+    <div class="mystery-result" id="mysteryResult">Награда появится здесь.</div>
+  </div>
+</div>
+
+<nav class="mobile-bar" aria-label="Мобильная навигация">
+  <button id="mobileHome"><span>⌂</span>Главная</button>
+  <button id="mobileFav"><span>♥</span>Избранное</button>
+  <button id="mobileCart"><span>🛒</span>Корзина</button>
+  <button id="mobileRandom"><span>🎲</span>Случайный</button>
+</nav>
+
   <section class="shop" id="shop">
     <div class="section-head">
       <div>
@@ -540,7 +793,7 @@
       <p>Избранное, корзина и просмотренные товары сохраняются прямо в браузере, чтобы магазин оставался удобным при следующем визите.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="statProducts">55</b><span>POP в каталоге</span></div>
+      <div class="stat"><b id="statProducts">63</b><span>POP в каталоге</span></div>
       <div class="stat"><b id="statFavs">0</b><span>В избранном</span></div>
       <div class="stat"><b id="statCart">0</b><span>В корзине</span></div>
       <div class="stat"><b id="statRare">0</b><span>Редких в просмотре</span></div>
@@ -645,6 +898,18 @@
 
 <div class="toast" id="toast"></div>
 <button class="top-float" id="topFloat" aria-label="Наверх">↑</button>
+<footer>
+  <p style="font-size: 13px; color: #8f87a4; max-width: 700px; margin: 0 auto; line-height: 1.6; text-align: center;">
+    ⚠️ <strong>Дисклеймер:</strong> Этот сайт является 
+    <strong>некоммерческим фанатским проектом</strong> и 
+    <strong>не связан, не спонсируется и не одобряется</strong> компанией Funko. 
+    Все торговые марки и изображения принадлежат их законным владельцам. 
+    Проект создан исключительно в образовательных и развлекательных целях.
+  </p>
+  <p style="font-size: 12px; color: #6a6380; margin-top: 16px;">
+    ARMPOP • Армянский магазин коллекционных POP • Все цены и оформление в демо-режиме
+  </p>
+</footer>
 
 <script>
 const products = [
@@ -975,9 +1240,57 @@ const products = [
   },
   {
     id:55, title:"Nami", category:"movies", categoryLabel:"Collector Picks",
-    price:37.99, old:45.99, badge:"One Piece", rare:5,
+    price:39.99, old:45.99, badge:"One Piece", rare:5,
     series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
     image:"https://www.blueballoontoys.com/cdn/shop/files/Funko_Pop_One_Piece_-_Nami_Live_Action.png?v=1776770809&width=720"
+  },
+  {
+    id:56, title:"Vecna", category:"movies", categoryLabel:"Collector Picks",
+    price:33.99, old:45.99, badge:"Stranger Things", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://www.zavvi.com/images?url=https://static.thcdn.com/productimg/original/17273193-3045298437784168.png&format=webp&auto=avif&width=1000&height=1000&fit=cover&v=2"
+  },
+   {
+    id:57, title:"Rex Splode", category:"movies", categoryLabel:"Collector Picks",
+    price:32.99, old:45.99, badge:"Invincible", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://i0.wp.com/getreadycomics.com/wp-content/uploads/2025/12/Pop-Rex-Splode-hi-res-3.png?fit=800%2C800&ssl=1"
+  },
+  {
+    id:58, title:"Omega", category:"games", categoryLabel:"Collector Picks",
+    price:30.99, old:45.99, badge:"Fortnite", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://mahahome.com/cdn/shop/products/889698360173_02.png?v=1653233131&width=1214"
+  },
+  {
+    id:59, title:"Zoey", category:"music", categoryLabel:"Collector Picks",
+    price:38.99, old:45.99, badge:"kpop", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://grottotreasures.com/cdn/shop/files/95809_KPDH_S2_Zoey_POP_GLAM-1-WEB.png?v=1771014639&width=1080"
+  },
+  {
+    id:60, title:"Ellie", category:"games", categoryLabel:"Collector Picks",
+    price:39.99, old:45.99, badge:"The last of us", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://i0.wp.com/getreadycomics.com/wp-content/uploads/2025/11/Pop-Ellie-with-Clipboard-hi-res-1.png?fit=800%2C800&ssl=1"
+  },
+  {
+    id:61, title:"Allen", category:"movies", categoryLabel:"Collector Picks",
+    price:31.99, old:45.99, badge:"Invincible", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://grottotreasures.com/cdn/shop/files/91827_POP_Invincible_S2_Allen-BD_GLAM-1-WEB.png?v=1777926222"
+  },
+  {
+    id:62, title:"Kratos", category:"games", categoryLabel:"Collector Picks",
+    price:36.99, old:45.99, badge:"God of war", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw3821eb96/images/funko/36392-1.png?sw=800&sh=800"
+  },
+  {
+    id:63, title:"Hulk", category:"movies", categoryLabel:"Collector Picks",
+    price:34.99, old:45.99, badge:"Brand New Day", rare:5,
+    series:"Ultra Rare Collection", desc:"Финальная редкая находка новой волны POPVERSE.",
+    image:"https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw2441264b/images/funko/upload/1/83965_SpidermanBND_S1_Hulk_POP-SUPER_EDIT_T7_GLAMBOX_EDIT-WEB.png?sw=800&sh=800"
   },
 ];
 
@@ -1212,7 +1525,314 @@ modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModa
 window.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeModal();} if(e.key==="Enter" && document.activeElement===$("couponInput"))applyCoupon();});
 
 let currentModalId=null;
-renderRecent(); renderCompare(); updateCounts(); updateCollectorStats();
+
+/* ===== ARMPOP AUTO START — NO NEED TO PRESS "ALL PRODUCTS" ===== */
+(function(){
+  function armStart(){
+    try{
+      // Always open the complete catalogue on first load.
+      activeFilter = "all";
+      query = "";
+      sort = "default";
+      favoritesOnly = false;
+      recentOnly = false;
+      stockMode = "all";
+      maxPrice = 0;
+
+      const searchEl = $("search");
+      const stockEl = $("stockSelect");
+      const priceEl = $("maxPrice");
+      const sortEl = $("sort");
+
+      if(searchEl) searchEl.value = "";
+      if(stockEl) stockEl.value = "all";
+      if(priceEl) priceEl.value = "";
+      if(sortEl) sortEl.value = "default";
+
+      document.querySelectorAll(".chip").forEach(chip=>{
+        chip.classList.toggle("active", chip.dataset.filter === "all");
+      });
+
+      setToolActive("allProductsBtn", true);
+      setToolActive("favOnlyBtn", false);
+
+      syncLegacyCart();
+      saveAll();
+      renderRecent();
+      renderCompare();
+      updateCounts();
+      updateCollectorStats();
+      render();
+
+      document.body.classList.add("store-ready");
+
+      // Stagger every product into view automatically.
+      const cards = document.querySelectorAll("#grid .card");
+      cards.forEach((card,index)=>{
+        card.style.transitionDelay = Math.min(index * 24, 1000) + "ms";
+        requestAnimationFrame(()=>card.classList.add("arm-visible"));
+      });
+
+      // Highlight the first POP briefly.
+      setTimeout(()=>{
+        const first = document.querySelector("#grid .card");
+        if(first){
+          first.classList.add("arm-featured");
+          setTimeout(()=>first.classList.remove("arm-featured"),1700);
+        }
+      }, 500);
+
+    }catch(error){
+      console.error("ARMPOP auto-start error:", error);
+    }
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", armStart);
+  }else{
+    armStart();
+  }
+})();
+
+
+
+/* ===== ARMPOP FEATURE PACK ===== */
+(function(){
+  const alertKey = "armpop-price-alerts-v1";
+  let priceAlerts = readJSON(alertKey, {});
+
+  function fillProductSelects(){
+    ["giftProduct","alertProduct"].forEach(id=>{
+      const el=$(id);
+      if(!el)return;
+      el.innerHTML=products.map(p=>`<option value="${p.id}">${p.title} — ${money(p.price)}</option>`).join("");
+    });
+  }
+
+  function openHub(id){
+    $("hubBackdrop").classList.add("show");
+    $(id).classList.add("show");
+  }
+
+  function closeHubs(){
+    $("hubBackdrop").classList.remove("show");
+    document.querySelectorAll(".hub-modal").forEach(x=>x.classList.remove("show"));
+  }
+
+  function setupPopOfDay(){
+    const index = Math.floor(Date.now()/86400000) % products.length;
+    const p = products[index];
+    if(!p)return;
+    $("popDayImg").src=p.image;
+    $("popDayImg").alt=p.title;
+    $("popDayTitle").textContent=p.title;
+    $("popDayDesc").textContent=`${p.categoryLabel} • ${p.series}`;
+    $("popDayPrice").textContent=money(p.price);
+    $("popDayOpen").onclick=()=>openModal(p.id);
+  }
+
+  function setupGift(){
+    const sel=$("giftProduct"), preview=$("giftPreview");
+    function update(){
+      const p=productById(sel.value);
+      if(!p)return;
+      preview.innerHTML=`🎁 <b>${p.title}</b><br><span style="color:var(--muted)">Получатель: ${$("giftName").value||"не указан"} • ${$("giftWrap").value}</span><br><span style="color:var(--muted)">${$("giftMessage").value||"Без сообщения"}</span>`;
+    }
+    ["change","input"].forEach(ev=>{
+      sel.addEventListener(ev,update);
+      $("giftName").addEventListener(ev,update);
+      $("giftWrap").addEventListener(ev,update);
+      $("giftMessage").addEventListener(ev,update);
+    });
+    $("giftApplyBtn").addEventListener("click",()=>{
+      const p=productById(sel.value);
+      if(!p)return;
+      addToCart(p.id);
+      showToast(`🎁 ${p.title} добавлен как подарок`);
+      localStorage.setItem("armpop-gift",JSON.stringify({
+        productId:p.id,name:$("giftName").value.trim(),wrap:$("giftWrap").value,message:$("giftMessage").value.trim()
+      }));
+      closeHubs();
+      openCart();
+    });
+    update();
+  }
+
+  function orderStatus(order){
+    const age=(Date.now()-new Date(order.date).getTime())/3600000;
+    if(age<1)return {label:"Принят",index:0};
+    if(age<8)return {label:"Собирается",index:1};
+    if(age<24)return {label:"Отправлен",index:2};
+    if(age<72)return {label:"В пути",index:3};
+    return {label:"Доставлен",index:4};
+  }
+
+  function renderTracking(order){
+    const labels=["Принят","Собирается","Отправлен","В пути","Доставлен"];
+    const st=orderStatus(order);
+    const pct=(st.index/4)*100;
+    $("trackResult").innerHTML=`
+      <b>Заказ ${order.order}</b>
+      <div style="color:var(--muted);margin-top:4px">${order.name} • ${order.itemsCount} товар(ов) • ${money(order.totalUsd)}</div>
+      <div class="track-bar"><span style="width:${pct}%"></span></div>
+      ${labels.map((x,i)=>`<div class="track-line"><i class="track-dot ${i<st.index?"done":i===st.index?"current":""}"></i><span>${x}</span></div>`).join("")}
+      <div style="margin-top:10px;color:var(--cyan);font-weight:900">Текущий статус: ${st.label}</div>
+    `;
+  }
+
+  function setupTracking(){
+    const last=readJSON("popverse-last-order",null);
+    if(last && last.order) $("trackInput").value=last.order;
+    $("trackFindBtn").addEventListener("click",()=>{
+      const code=$("trackInput").value.trim().toUpperCase();
+      const order=orders.find(o=>String(o.order).toUpperCase()===code);
+      if(!order){$("trackResult").innerHTML=`<span style="color:var(--danger)">Заказ не найден. Проверь номер.</span>`;return;}
+      renderTracking(order);
+    });
+  }
+
+  function renderAlerts(){
+    const box=$("alertList");
+    const ids=Object.keys(priceAlerts);
+    if(!ids.length){
+      box.innerHTML=`<div style="color:var(--muted);padding:8px">Пока нет товаров под наблюдением.</div>`;
+      return;
+    }
+    box.innerHTML=ids.map(id=>{
+      const p=productById(id);
+      if(!p)return "";
+      const base=Number(priceAlerts[id]);
+      const changed=p.price<base;
+      return `<div class="alert-item">
+        <img src="${p.image}" alt="${p.title}">
+        <div><b>${p.title}</b><small>Цена при добавлении: ${money(base)}<br>Сейчас: <span class="price-now">${money(p.price)}</span>${changed?" • 🔥 цена снизилась":""}</small></div>
+        <button class="store-tool" onclick="window.removePriceAlert(${p.id})">✕</button>
+      </div>`;
+    }).join("");
+  }
+
+  window.removePriceAlert=function(id){
+    delete priceAlerts[id];
+    localStorage.setItem(alertKey,JSON.stringify(priceAlerts));
+    renderAlerts();
+    $("alertMessage").textContent="Товар убран из наблюдения.";
+  };
+
+  function setupAlerts(){
+    $("addAlertBtn").addEventListener("click",()=>{
+      const p=productById($("alertProduct").value);
+      if(!p)return;
+      priceAlerts[p.id]=p.price;
+      localStorage.setItem(alertKey,JSON.stringify(priceAlerts));
+      $("alertMessage").innerHTML=`🔔 Теперь ты следишь за <b>${p.title}</b>. Если цена станет ниже ${money(p.price)}, появится уведомление.`;
+      renderAlerts();
+    });
+    renderAlerts();
+  }
+
+  function setupMystery(){
+    $("openMysteryBtn").addEventListener("click",()=>{
+      const box=$("mysteryBox"), result=$("mysteryResult");
+      const prize=products[Math.floor(Math.random()*products.length)];
+      box.classList.remove("opening");
+      void box.offsetWidth;
+      box.classList.add("opening");
+      result.innerHTML=`<span style="opacity:.5">Открываем коробку...</span>`;
+      setTimeout(()=>{
+        result.innerHTML=`<img src="${prize.image}" alt="${prize.title}"><b style="display:block;font-size:18px;margin-top:5px">${prize.title}</b><span style="color:var(--yellow)">${money(prize.price)}</span>`;
+        showBurst("🎁 +POP!");
+      },1200);
+    });
+  }
+
+  /* Smart search: supports title/category/series/badge + simple price/rare parsing. */
+  function smartSearch(raw){
+    const q=String(raw||"").trim().toLowerCase();
+    if(!q)return products;
+    const priceMatch=q.match(/(?:до|under|<)\s*(\d[\d\s.,]*)\s*(?:֏|amd)?/i);
+    let maxAMD=priceMatch ? Number(priceMatch[1].replace(/\s/g,"").replace(",",".")) : 0;
+    if(maxAMD && maxAMD>1000) maxAMD/=rateForCurrency();
+
+    const rareWords=["редкие","редкий","rare"];
+    const wantsRare=rareWords.some(w=>q.includes(w));
+    const tokens=q.replace(/до.*$/,"").split(/[\s,]+/).filter(Boolean);
+
+    return products.map(p=>{
+      const hay=(p.title+" "+p.categoryLabel+" "+p.series+" "+p.badge).toLowerCase();
+      let score=0;
+      tokens.forEach(t=>{
+        if(hay.includes(t)) score += p.title.toLowerCase().includes(t)?5:2;
+      });
+      if(wantsRare && p.rare>=5)score+=5;
+      if(maxAMD && p.price<=maxAMD)score+=3;
+      return {p,score};
+    }).filter(x=>x.score>0 && (!maxAMD || x.p.price<=maxAMD))
+      .sort((a,b)=>b.score-a.score)
+      .map(x=>x.p);
+  }
+
+  function connectSmartSearch(){
+    const originalShowSuggestions=showSuggestions;
+    window.showSuggestions=function(){
+      const raw=search.value.trim();
+      if(!raw){suggestions.classList.remove("show");return;}
+      const hits=smartSearch(raw).slice(0,6);
+      suggestions.innerHTML=hits.map(p=>`<div class="suggestion" onmousedown="searchPick(${p.id})"><span>${p.title}</span><small>${money(p.price)}</small></div>`).join("");
+      suggestions.classList.toggle("show",hits.length>0);
+    };
+
+    function applySmart(el){
+      el.addEventListener("input",()=>{
+        const hits=smartSearch(el.value);
+        if(el===search){
+          query=el.value;
+          render();
+          window.showSuggestions();
+        }else{
+          const list=hits.length?hits:products;
+          grid.innerHTML="";
+          query=el.value;
+          render();
+          if(hits.length && hits[0]) resultText.textContent=`Найдено по умному поиску: ${hits.length}`;
+        }
+      });
+    }
+    applySmart(search);
+    applySmart($("mobileSearch"));
+  }
+
+  /* Mobile actions */
+  $("mobileHome").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+  $("mobileFav").addEventListener("click",()=>{$("favNav").click();});
+  $("mobileCart").addEventListener("click",openCart);
+  $("mobileRandom").addEventListener("click",()=>$("randomBtn").click());
+
+  /* Hub buttons */
+  $("giftModeBtn").addEventListener("click",()=>openHub("giftPanel"));
+  $("trackOrderBtn").addEventListener("click",()=>openHub("trackPanel"));
+  $("priceAlertsBtn").addEventListener("click",()=>openHub("alertsPanel"));
+  $("mysteryBoxBtn").addEventListener("click",()=>openHub("mysteryPanel"));
+  $("hubBackdrop").addEventListener("click",closeHubs);
+  document.querySelectorAll("[data-hub-close]").forEach(b=>b.addEventListener("click",closeHubs));
+
+  fillProductSelects();
+  setupPopOfDay();
+  setupGift();
+  setupTracking();
+  setupAlerts();
+  setupMystery();
+  connectSmartSearch();
+
+  /* Price alert check */
+  setTimeout(()=>{
+    const drops=Object.keys(priceAlerts).map(id=>{
+      const p=productById(id), old=Number(priceAlerts[id]);
+      return p && p.price<old ? p : null;
+    }).filter(Boolean);
+    if(drops.length) showToast(`🔔 Цена снизилась у ${drops.length} POP!`);
+  },1800);
+})();
+
 </script>
 </body>
 </html>
